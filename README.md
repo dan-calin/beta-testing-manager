@@ -25,29 +25,31 @@ A lightweight, dark-themed Windows 11 desktop app for beta testers. Manage test 
 
 ---
 
-## Prerequisites
+## Quick Start
 
-| Requirement | Version |
+No command line or manual library installation is required.
+
+1. Download and extract the complete project folder.
+2. Double-click **`setup_and_run.bat`**.
+3. Leave the setup window open while the app is running.
+
+On the first launch, the script:
+
+- Installs Python 3.13 for the current Windows user if Python 3.11+ is not already available.
+- Creates an isolated `venv` inside the project folder.
+- Installs all pinned app libraries.
+- Starts Beta Testing Manager.
+
+Future launches skip installation unless `requirements.txt` changes. The legacy **`run.bat`** launcher uses the same automatic setup flow.
+
+| Requirement | Notes |
 |---|---|
-| Python | 3.11 or newer |
-| OBS Studio | 28+ (WebSocket v5 built-in) |
-| Supabase account | Optional — enables cloud sync |
+| Windows | Windows 10 or 11 |
+| Internet connection | Required during first-time setup |
+| OBS Studio | Optional; version 28+ for timestamp capture |
+| Supabase account | Optional; enables cloud sync |
 
----
-
-## Installation
-
-```bash
-# 1. Clone / copy the project folder
-cd "Beta Testing App"
-
-# 2. Create a virtual environment
-python -m venv venv
-venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-```
+> If Windows Package Manager is unavailable, the launcher securely downloads the official signed installer from [python.org](https://www.python.org/downloads/) and verifies its checksum before running it. The per-user install normally needs no administrator access.
 
 ---
 
@@ -72,23 +74,16 @@ pip install -r requirements.txt
 
 ---
 
-## First Run
-
-### Easy setup for first-time users
-
-Double-click:
-
-```text
-setup_and_run.bat
-```
-
-The script creates `venv`, installs `requirements.txt`, and starts the app.
-
-### Manual setup
+## Developer Setup
 
 ```bash
+python -m venv venv
+venv\Scripts\activate
+python -m pip install -r requirements-dev.txt
 python main.py
 ```
+
+## First Run
 
 1. You will be prompted to enter a **username** — this tags all your sessions and CSVs.
 2. Optionally configure Supabase credentials.
@@ -197,7 +192,8 @@ main.py
 
 | Problem | Fix |
 |---|---|
-| `ModuleNotFoundError: obsws_python` | Run `pip install obs-websocket-py` |
+| Automatic Python setup is blocked | Ask your administrator to allow the signed installer from python.org |
+| A library is missing | Double-click `setup_and_run.bat`; it checks and refreshes the private environment |
 | OBS shows "Error" | Check host/port/password in Settings → OBS; verify WebSocket is enabled in OBS |
 | Hotkey not firing | Check that the pynput format is correct; some antivirus blocks keyboard hooks |
 | Supabase not syncing | Check your URL and anon key in Settings → Account; verify the SQL schema was applied |
